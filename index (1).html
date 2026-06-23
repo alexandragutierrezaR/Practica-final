@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHELL WORLD ♡</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        :root {
+            --green1: #e8f5e9;
+            --green2: #c8e6c9;
+            --green3: #81c784;
+            --green4: #1b5e20; /* Verde Botella */
+            --dark: #3e2723;   /* Café / Marrón Oscuro */
+            --white: #fff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #fcfdfc, #f1f7f2);
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+        }
+
+        /* NAV */
+        .navbar {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--green2);
+        }
+
+        .nav-link {
+            color: var(--dark) !important;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .nav-link:hover {
+            color: var(--green4) !important;
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 35px;
+            padding: 50px;
+            box-shadow: 0 10px 30px rgba(27, 94, 32, 0.1);
+            max-width: 900px;
+        }
+
+        .hero img {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 8px solid white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .title {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--green4);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #5d4037;
+        }
+
+        /* SECTION */
+        .section {
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 50px;
+            color: var(--green4);
+        }
+
+        /* CARDS */
+        .card-pink {
+            background: white;
+            border: none;
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(27, 94, 32, 0.05);
+            height: 100%;
+        }
+
+        .list-group-item {
+            border: none;
+            padding: 15px;
+            background: #f9fbf9;
+            margin-bottom: 10px;
+            border-radius: 15px !important;
+        }
+
+        /* BUTTON */
+        .btn-pink {
+            background: var(--green4);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 28px;
+            transition: .3s;
+            font-weight: 600;
+        }
+
+        .btn-pink:hover {
+            background: #2e7d32;
+            transform: scale(1.05);
+            color: white;
+        }
+
+        /* FORM */
+        .form-section {
+            background: white;
+            border-radius: 35px;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(27, 94, 32, 0.1);
+            border: 1px solid var(--green1);
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 15px;
+            padding: 14px;
+            border: 1px solid var(--green2);
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--green4);
+            box-shadow: 0 0 0 0.2rem rgba(27, 94, 32, 0.2);
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        /* CAROUSEL */
+        .carousel {
+            overflow: hidden;
+            border-radius: 35px;
+        }
+
+        .carousel-inner img {
+            filter: brightness(.95);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--green4);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        footer h4, footer p {
+            color: #e8f5e9;
+        }
+
+        footer a {
+            color: white;
+            margin: 0 10px;
+            font-size: 1.5rem;
+            transition: .3s;
+        }
+
+        footer a:hover {
+            color: var(--green2);
+        }
+
+        iframe {
+            border: none;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#" style="color: var(--green4);">
+                CHELL WORLD ♡
+            </a>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#bio">Biography</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#media">Media</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#studio">Pop Lab</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-card">
+            <img src="https://lh3.googleusercontent.com/d/14dCG978r2uC9xjo3HKPAK4cVq-JreN9p">
+            <h1 class="title mt-4">Michelle Alexandra ✨</h1>
+            <p class="subtitle">Music • Creativity • Green Vibes • Studio Soul</p>
+            <a href="#bio" class="btn btn-pink mt-3">Explore ♡</a>
+        </div>
+    </section>
+
+    <!-- BIO -->
+    <section class="section" id="bio">
+        <h2 class="section-title">Michelle ♡ Biography</h2>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card-pink">
+                        <h3><i class="bi bi-heart-fill text-success"></i> Datos Personales</h3>
+                        <ul class="list-group mt-4">
+                            <li class="list-group-item">🎧 Pasatiempo favorito: Bailar</li>
+                            <li class="list-group-item">🌿 Estética favorita: Rustic / Organic</li>
+                            <li class="list-group-item">🎮 Hobby: Escuchar música</li>
+                            <li class="list-group-item">🎤 She is ikonic</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card-pink">
+                        <h3><i class="bi bi-globe text-success"></i> Datos Generales</h3>
+                        <ul class="list-group mt-4">
+                            <li class="list-group-item">👩 Michelle Alexandra Gutierrez Aramayo Ascarrunz</li>
+                            <li class="list-group-item">🎓 Ingeniería de Sonido</li>
+                            <li class="list-group-item">🌎 Bolivia</li>
+                            <li class="list-group-item">💼 24 años</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEDIA -->
+    <section class="section" id="media">
+        <h2 class="section-title">Media Zone ♡</h2>
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card-pink text-center">
+                        <h3>♡ Favorite Song</h3>
+                        <div class="ratio ratio-16x9 mt-4">
+                            <iframe src="https://www.youtube.com/embed/eP4eqhWc7sI" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section" id="gallery">
+        <h2 class="section-title">Studio Gallery ♡</h2>
+        <div class="container">
+            <div id="carouselStudio" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselStudio" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#carouselStudio" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#carouselStudio" data-bs-slide-to="2"></button>
+                </div>
+                <div class="carousel-inner shadow">
+                    <div class="carousel-item active">
+                        <img src="https://lh3.googleusercontent.com/d/1jhwt-9-OqXaauvW6ZPOxqmoqQkbyzBj2" class="d-block w-100" style="height:600px; object-fit:cover;">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://lh3.googleusercontent.com/d/1xwZmwd3heKNYJWXqXB8Z_sLfKaem0O5W" class="d-block w-100" style="height:600px; object-fit:cover;">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://lh3.googleusercontent.com/d/11w2Vh7CJA0ZsrsbWKOxDn6qY97S496hH" class="d-block w-100" style="height:600px; object-fit:cover;">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselStudio" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselStudio" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- POP LAB -->
+    <section class="section" id="studio">
+        <h2 class="section-title">CHELL POP LAB ♡</h2>
+        <div class="container">
+            <div class="form-section">
+                <div class="text-center mb-5">
+                    <h3>Green Sound Lab ✨</h3>
+                    <p>Upload your demo, track or production project.</p>
+                </div>
+
+                <form id="studioForm">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="fw-bold mb-2">STAGE NAME</label>
+                            <input type="text" name="stageName" class="form-control" placeholder="Sharpay Sparks" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="fw-bold mb-2">SONG TITLE</label>
+                            <input type="text" name="songTitle" class="form-control" placeholder="Glitter Dreams" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="fw-bold mb-2">WHAT DO YOU NEED?</label>
+                            <select class="form-select" name="service">
+                                <option>Demo Review</option>
+                                <option>Mixing</option>
+                                <option>Mastering</option>
+                                <option>Mixing & Mastering</option>
+                                <option>Production Feedback</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="fw-bold mb-2">CONTACT EMAIL</label>
+                            <input type="email" name="email" class="form-control" placeholder="yourmail@gmail.com" required>
+                        </div>
+
+                        <!-- AUDIO -->
+                        <div class="col-12">
+                            <label class="form-label fw-bold">SUBIR ARCHIVO DE AUDIO</label>
+                            <input id="archivoAudio" type="file" class="form-control" accept=".wav,.mp3,.flac,.aiff" required>
+                            <input id="archivoNombre" type="hidden" name="archivoNombre">
+                            <input id="archivoMime" type="hidden" name="archivoMime">
+                            <input id="archivoBase64" type="hidden" name="archivoBase64">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="fw-bold mb-2">INSPO + REFERENCES</label>
+                            <input type="text" name="inspo" class="form-control" placeholder="Sabrina Carpenter vibes...">
+                        </div>
+                        <div class="col-12">
+                            <label class="fw-bold mb-2">PRODUCER NOTES</label>
+                            <textarea class="form-control" rows="5" name="notes"></textarea>
+                        </div>
+
+                        <div class="col-12 text-center mt-5">
+                            <div class="d-flex flex-wrap justify-content-center gap-3">
+                                <button type="submit" class="btn btn-pink">
+                                    <i class="bi bi-envelope-fill"></i> Send Project ✦
+                                </button>
+                                <button type="button" class="btn btn-pink" onclick="sendWhatsApp()">
+                                    <i class="bi bi-whatsapp"></i> Book via WhatsApp ✨
+                                </button>
+                            </div>
+                            <p class="mt-4" style="color: #5d4037; font-size: 15px;">
+                                🌿 Your booking request will be reviewed personally by Michelle. <br>
+                                You’ll receive confirmation details, scheduling info and production updates very soon ✨
+                            </p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h4>Michelle ♡ Social Media</h4>
+        <div class="mt-4">
+            <a href="https://www.instagram.com/its.chell_ascarrunz?igsh=MWkwZHdtdWh0anh2eA==" target="_blank">
+                <i class="bi bi-instagram"></i>
+            </a>
+            <a href="https://www.tiktok.com/@its.chell_ascarrunz?_r=1&_t=ZS-96KM8J6EczY" target="_blank">
+                <i class="bi bi-tiktok"></i>
+            </a>
+        </div>
+        <p class="mt-4">© 2026 CHELL WORLD ♡</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzAOitUw_H9M8j5JXkuZu8R4uVmZugc5Esa09V2J9avXD5Bt00RzDn44VBIVpN1W4a66A/exec";
+
+        /* AUDIO HANDLING */
+        const archivoAudio = document.getElementById("archivoAudio");
+        archivoAudio.addEventListener("change", function () {
+            const archivo = this.files[0];
+            if (!archivo) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById("archivoNombre").value = archivo.name;
+                document.getElementById("archivoMime").value = archivo.type;
+                document.getElementById("archivoBase64").value = e.target.result.split(',')[1];
+            }
+            reader.readAsDataURL(archivo);
+        });
+
+        /* FORM SUBMISSION TO GOOGLE APPS SCRIPT */
+        document.getElementById("studioForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = "Subiendo proyecto... ⏳";
+
+            const formData = {
+                stageName: this.stageName.value,
+                songTitle: this.songTitle.value,
+                service: this.service.value,
+                email: this.email.value,
+                inspo: this.inspo.value,
+                notes: this.notes.value,
+                archivoNombre: document.getElementById("archivoNombre").value,
+                archivoMime: document.getElementById("archivoMime").value,
+                archivoBase64: document.getElementById("archivoBase64").value
+            };
+
+            fetch(WEB_APP_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(() => {
+                const mensaje = 
+                    `✨ Hola Michelle!\n\n` +
+                    `Tienes una nueva solicitud en CHELL POP LAB ♡\n\n` +
+                    `🎤 Artista: ${formData.stageName}\n` +
+                    `🎵 Canción: ${formData.songTitle}\n` +
+                    `🎧 Servicio: ${formData.service}\n\n` +
+                    `💖 He subido mi demo y agendado exitosamente.`;
+
+                window.open(`https://wa.me/59161150497?text=${encodeURIComponent(mensaje)}`, "_blank");
+
+                Swal.fire({
+                    title: '✨ Submission Sent!',
+                    html: `
+                        <div style="font-size:17px">
+                            Tu proyecto y demo se han enviado correctamente a la base de datos 🌿<br><br>
+                            Michelle lo revisará muy pronto ✨
+                        </div>
+                    `,
+                    icon: 'success',
+                    confirmButtonColor: '#1b5e20',
+                    background: '#f9fbf9'
+                });
+
+                document.getElementById("studioForm").reset();
+            })
+            .catch(error => {
+                console.error(error);
+                Swal.fire({
+                    title: 'Oops!',
+                    text: 'Hubo un error enviando tu solicitud al servidor.',
+                    icon: 'error',
+                    confirmButtonColor: '#1b5e20'
+                });
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="bi bi-envelope-fill"></i> Send Project ✦';
+            });
+        });
+
+        /* WHATSAPP DIRECT BOOKING */
+        function sendWhatsApp() {
+            const form = document.getElementById("studioForm");
+            const stageName = form.stageName.value;
+            const songTitle = form.songTitle.value;
+            const service = form.service.value;
+            const email = form.email.value;
+            const inspo = form.inspo.value;
+
+            const mensaje = 
+                `✨ CHELL POP LAB BOOKING ✨\n\n` +
+                `💖 Hola Michelle!\n` +
+                `Quiero agendar una sesión en CHELL POP LAB ♡\n\n` +
+                `🎤 Stage Name: ${stageName}\n` +
+                `🎵 Song Title: ${songTitle}\n` +
+                `🎧 Service Needed: ${service}\n` +
+                `📧 Contact Email: ${email}\n` +
+                `🌿 Inspo: ${inspo}\n\n` +
+                `Estaré esperando la confirmación y los siguientes pasos 💕\n\n` +
+                `— Sent from CHELL WORLD ♡`;
+
+            window.open(`https://wa.me/59161150497?text=${encodeURIComponent(mensaje)}`, "_blank");
+
+            Swal.fire({
+                title: '✨ Booking Started!',
+                html: `
+                    <div style="font-size:17px">
+                        Tu solicitud fue preparada correctamente 🌿<br><br>
+                        Serás redirigida a WhatsApp para finalizar la reserva en CHELL POP LAB ✨
+                    </div>
+                `,
+                icon: 'success',
+                confirmButtonColor: '#1b5e20',
+                background: '#f9fbf9'
+            });
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
